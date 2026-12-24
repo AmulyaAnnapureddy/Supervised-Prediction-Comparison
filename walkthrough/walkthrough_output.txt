@@ -1,0 +1,8 @@
+ILLUSTRATIVE WALKTHROUGH (Sheet 3 not supplied)
+Logistic regression: validation accuracy = 0.9791
+KNN (k=5): validation accuracy = 0.9507
+Selected classifier: Logistic regression; held-out accuracy = 0.9722
+Dummy: validation MAE = 8.2222
+Linear: validation MAE = 0.0000
+Selected regressor: Linear; held-out MAE = 0.0000
+Independent task changes: add SVM; replace linear sample with 20 noisy quadratic rows; add a polynomial pipeline.

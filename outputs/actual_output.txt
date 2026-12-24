@@ -1,0 +1,44 @@
+WEEK 03 - SUPERVISED PREDICTION COMPARISON
+Seed: 42 | Model selection: development folds only
+
+CLASSIFICATION - BUILT-IN WINE DATASET
+Rows: 178 | Features: 13 | Classes: ['class_0', 'class_1', 'class_2']
+Development: 142 | Held-out test: 36
+Features: alcohol, malic_acid, ash, alcalinity_of_ash, magnesium, total_phenols, flavanoids, nonflavanoid_phenols, proanthocyanins, color_intensity, hue, od280/od315_of_diluted_wines, proline
+Target: cultivar category (0, 1, 2)
+5-fold stratified development validation (accuracy; higher is better)
+Logistic regression      mean=0.9791  SD=0.0277  folds=[0.931  1.     1.     1.     0.9643]
+KNN (k=5)                mean=0.9507  SD=0.0353  folds=[0.8966 1.     0.9643 0.9286 0.9643]
+SVM (RBF)                mean=0.9862  SD=0.0169  folds=[0.9655 0.9655 1.     1.     1.    ]
+Selected on validation: SVM (RBF)
+Held-out accuracy: 0.9722 (35/36)
+Confusion matrix (rows = actual, columns = predicted; class order 0,1,2)
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  1  9]]
+First five held-out predictions (row index | actual | predicted):
+ 10 | class_0 | class_0
+134 | class_2 | class_2
+ 28 | class_0 | class_0
+121 | class_1 | class_1
+ 62 | class_1 | class_1
+Observed error: row 130 is class_2 but predicted class_1.
+
+REGRESSION - SELF-CREATED SYNTHETIC DATA
+Rows: 20 | Development: 16 | Held-out test: 4
+Feature: testing_hours; target: simulated_workload_points (numeric score)
+4-fold development validation (MAE; lower is better)
+Dummy (mean)             mean=64.2885  SD=6.3947  folds=[62.9125 54.55   71.4375 68.2542]
+Linear regression        mean=12.7947  SD=5.1016  folds=[ 5.0182 19.3093 13.8694 12.9818]
+Polynomial (degree 2)    mean=1.5936  SD=0.1152  folds=[1.5021 1.7855 1.5811 1.5056]
+Selected on validation: Polynomial (degree 2)
+Held-out MAE: 1.5374 workload points
+Held-out predictions (hours | actual | predicted | absolute error):
+  0.0 |    8.00 |      7.48 |    0.52
+ 17.0 |  217.95 |    218.62 |    0.67
+ 15.0 |  174.75 |    177.25 |    2.50
+  1.0 |   13.55 |     11.09 |    2.46
+
+Observation: the quadratic data-generating pattern favors a degree-2 model;
+low synthetic error is not evidence of performance on real project data.
+Classification predicts categories, whereas regression predicts numeric quantities.
